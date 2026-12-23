@@ -40,7 +40,7 @@ public class DeepFryingRecipes {
         deepFrying(Ingredient.of(Items.PORKCHOP), RecipeCategory.FOOD,
                 ModItems.TONKATSU.get(), 0.35f, 100).save(output);
 
-        deepFrying(Ingredient.of(CommonTags.FOODS_DOUGH), RecipeCategory.FOOD,
+        deepFrying(Ingredient.of(CommonTags.Items.FOODS_DOUGH), RecipeCategory.FOOD,
                 ModItems.FRIED_CAKE.get(), 0.35f, 100).save(output);
     }
 }

@@ -10,6 +10,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -66,33 +67,82 @@ public class DeepFryingPanBlock extends BaseEntityBlock
     }
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack stack,BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        BlockEntity tileEntity = level.getBlockEntity(pos);
-        if (tileEntity instanceof DeepFryingPanBlockEntity deepFryingPanEntity) {
-            if (!level.isClientSide) {
-                ItemStack heldStack = player.getItemInHand(hand);
-                EquipmentSlot heldSlot = hand.equals(InteractionHand.MAIN_HAND) ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-                if (heldStack.isEmpty()) {
-                    ItemStack extractedStack = deepFryingPanEntity.removeItem();
-                    if (!player.isCreative()) {
-                        player.setItemSlot(heldSlot, extractedStack);
-                    }
-                    return ItemInteractionResult.SUCCESS;
-                } else {
-                    ItemStack remainderStack = deepFryingPanEntity.addItemToCook(heldStack, player);
-                    if (remainderStack.getCount() != heldStack.getCount()) {
-                        if (!player.isCreative()) {
-                            player.setItemSlot(heldSlot, remainderStack);
-                        }
-                        level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7F, 1.0F);
-                        return ItemInteractionResult.SUCCESS;
-                    }
-                }
-            }
-            return ItemInteractionResult.CONSUME;
-        }else{
+    public ItemInteractionResult useItemOn(
+            ItemStack stack,
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hit
+    ) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+
+        if (!(blockEntity instanceof DeepFryingPanBlockEntity pan)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+
+        // 客户端只负责确认交互，不修改库存
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+
+        ItemStack heldStack = player.getItemInHand(hand);
+
+        // 空手交互交给 useWithoutItem() 处理
+        if (heldStack.isEmpty()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        ItemStack remainderStack = pan.addItemToCook(heldStack, player);
+
+        if (remainderStack.getCount() != heldStack.getCount()) {
+            if (!player.isCreative()) {
+                player.setItemInHand(hand, remainderStack);
+            }
+
+            level.playSound(
+                    null,
+                    pos,
+                    SoundEvents.LANTERN_PLACE,
+                    SoundSource.BLOCKS,
+                    0.7F,
+                    1.0F
+            );
+
+            return ItemInteractionResult.SUCCESS;
+        }
+
+        return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    public InteractionResult useWithoutItem(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            BlockHitResult hit
+    ) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+
+        if (!(blockEntity instanceof DeepFryingPanBlockEntity pan)) {
+            return InteractionResult.PASS;
+        }
+
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        ItemStack extractedStack = pan.removeItem();
+
+        if (extractedStack.isEmpty()) {
+            return InteractionResult.PASS;
+        }
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, extractedStack);
+
+        return InteractionResult.CONSUME;
     }
 
     @Override
@@ -184,7 +234,7 @@ public class DeepFryingPanBlock extends BaseEntityBlock
     }
 
     private boolean getTrayState(LevelAccessor world, BlockPos pos) {
-        return world.getBlockState(pos.below()).is(ModTags.TRAY_HEAT_SOURCES);
+        return world.getBlockState(pos.below()).is(ModTags.Blocks.TRAY_HEAT_SOURCES);
     }
 
     public static int getDeepFryingCookingTime(int originalCookingTime, int fireAspectLevel) {

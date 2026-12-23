@@ -59,7 +59,7 @@ public class CheeseWheelBlock extends Block{
 
     public ItemInteractionResult useItemOn(ItemStack heldStack,BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
-            if (heldStack.is(ModTags.KNIVES)) {
+            if (heldStack.is(ModTags.Items.KNIVES)) {
                 return this.cutSlice(level, pos, state, player);
             }
 
@@ -72,7 +72,7 @@ public class CheeseWheelBlock extends Block{
             }
         }
 
-        return heldStack.is(ModTags.KNIVES) ? this.cutSlice(level, pos, state, player) : this.consumeBite(level, pos, state, player);
+        return heldStack.is(ModTags.Items.KNIVES) ? this.cutSlice(level, pos, state, player) : this.consumeBite(level, pos, state, player);
     }
 
     protected ItemInteractionResult consumeBite(Level level, BlockPos pos, BlockState state, Player playerIn) {

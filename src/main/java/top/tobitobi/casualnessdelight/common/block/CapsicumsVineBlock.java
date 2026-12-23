@@ -68,7 +68,14 @@ public class CapsicumsVineBlock extends CropBlock {
             int quantity = 1 + level.random.nextInt(2);
             popResource(level, pos, new ItemStack(ModItems.CAPSICUM.get(), quantity));
 
-            level.playSound((Player)null, pos, (SoundEvent)ModSounds.ITEM_TOMATO_PICK_FROM_BUSH.get(), SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
+            level.playSound(
+                (Player)null,
+                pos,
+                ModSounds.BLOCK_TOMATOES_PICK_TOMATOES.get(),
+                SoundSource.BLOCKS,
+                1.0F,
+                0.8F + level.random.nextFloat() * 0.4F
+            );
             level.setBlock(pos, (BlockState)state.setValue(this.getAgeProperty(), 0), 2);
             return InteractionResult.SUCCESS;
         } else {
@@ -102,7 +109,7 @@ public class CapsicumsVineBlock extends CropBlock {
         if (random.nextFloat() < 0.3F) {
             BlockPos posAbove = pos.above();
             BlockState stateAbove = level.getBlockState(posAbove);
-            boolean canClimb = (Boolean)Configuration.ENABLE_TOMATO_VINE_CLIMBING_TAGGED_ROPES.get() ? stateAbove.is(ModTags.ROPES) : stateAbove.is((Block)ROPE.get());
+            boolean canClimb = (Boolean)Configuration.ENABLE_TOMATO_VINE_CLIMBING_TAGGED_ROPES.get() ? stateAbove.is(ModTags.Blocks.ROPES) : stateAbove.is((Block)ROPE.get());
             if (canClimb) {
                 int vineHeight;
                 for(vineHeight = 1; level.getBlockState(pos.below(vineHeight)).is(this); ++vineHeight) {

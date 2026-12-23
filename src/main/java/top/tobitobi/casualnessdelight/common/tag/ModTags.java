@@ -26,4 +26,10 @@ public class ModTags {
     private static TagKey<EntityType<?>> modEntityTag(String path) {
         return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CasualnessDelight.MODID, path));
     }
+
+    public static final TagKey<Item> DRINKS_MILK =
+        TagKey.create(
+                Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")
+        );
 }

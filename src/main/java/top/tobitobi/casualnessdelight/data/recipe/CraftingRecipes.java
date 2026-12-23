@@ -8,6 +8,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import top.tobitobi.casualnessdelight.CasualnessDelight;
 import top.tobitobi.casualnessdelight.common.registry.ModItems;
+import top.tobitobi.casualnessdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import static  vectorwing.farmersdelight.common.registry.ModItems.*;
 
@@ -42,8 +43,8 @@ public class CraftingRecipes {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DONKEY_BURGER.get())
                 .requires(ModItems.COOKED_DONKEY_MEAT.get())
                 .requires(Tags.Items.FOODS_BREAD)  // 使用模组自定义的面包标签
-                .requires(CommonTags.CROPS_CABBAGE) // 使用模组自定义的卷心菜标签
-                .requires(CommonTags.CROPS_ONION)   // 使用模组自定义的洋葱标签
+                .requires(CommonTags.Items.CROPS_CABBAGE) // 使用模组自定义的卷心菜标签
+                .requires(CommonTags.Items.CROPS_ONION)   // 使用模组自定义的洋葱标签
                 .unlockedBy("has_cooked_donkey_meat",
                         InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COOKED_DONKEY_MEAT.get()))
                 .save(output);
@@ -85,8 +86,8 @@ public class CraftingRecipes {
                 .pattern(" D")
                 .pattern("l ")
                 .define('l', Items.STICK)
-                .define('D', CommonTags.CROPS_CABBAGE)
-                .unlockedBy("has_cabbage", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(CommonTags.CROPS_CABBAGE).build())) // 仅新增
+                .define('D', CommonTags.Items.CROPS_CABBAGE)
+                .unlockedBy("has_cabbage", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(CommonTags.Items.CROPS_CABBAGE).build())) // 仅新增
                 .save(output);
 
 // 生鸡肉包配方（原代码完全保留）
@@ -94,21 +95,21 @@ public class CraftingRecipes {
                 .pattern(" D")
                 .pattern("l ")
                 .define('l', Items.STICK)
-                .define('D', CommonTags.FOODS_RAW_CHICKEN)
+                .define('D', CommonTags.Items.FOODS_RAW_CHICKEN)
                 .unlockedBy("has_raw_chicken", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CHICKEN)) // 仅新增
                 .save(output);
 
 // 生面筋配方（原代码完全保留）
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.RAW_GLUTEN.get())
                 .requires(Items.WATER_BUCKET)
-                .requires(CommonTags.FOODS_DOUGH)
-                .unlockedBy("has_dough", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(CommonTags.FOODS_DOUGH).build())) // 仅新增
+                .requires(CommonTags.Items.FOODS_DOUGH)
+                .unlockedBy("has_dough", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(CommonTags.Items.FOODS_DOUGH).build())) // 仅新增
                 .save(output);
 
 // 生春卷配方（原代码完全保留）
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_SPRING_ROLL.get())
                 .requires(MINCED_BEEF.get())
-                .requires(CommonTags.FOODS_DOUGH)
+                .requires(CommonTags.Items.FOODS_DOUGH)
                 .requires(CABBAGE_LEAF.get())
                 .unlockedBy("has_minced_beef", InventoryChangeTrigger.TriggerInstance.hasItems(MINCED_BEEF.get())) // 仅新增
                 .save(output);
@@ -127,10 +128,10 @@ public class CraftingRecipes {
                 .pattern("eDe")
                 .pattern("mOm")
                 .define('O', PIE_CRUST.get())
-                .define('m', CommonTags.FOODS_MILK)
+                .define('m', ModTags.DRINKS_MILK)
                 .define('s', Tags.Items.FOODS_RAW_FISH)
-                .define('D', CommonTags.FOODS_DOUGH)
-                .define('e', CommonTags.FOODS_COOKED_EGG)
+                .define('D', CommonTags.Items.FOODS_DOUGH)
+                .define('e', CommonTags.Items.FOODS_COOKED_EGG)
                 .unlockedBy("has_raw_fish", InventoryChangeTrigger.TriggerInstance.hasItems(Items.COD, Items.SALMON)) // 仅新增
                 .save(output);
 
