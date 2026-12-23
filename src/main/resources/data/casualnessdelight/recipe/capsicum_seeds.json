@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "casualnessdelight:capsicum" }
+  ],
+  "result": {
+    "id": "casualnessdelight:capsicum_seeds",
+    "count": 1
+  }
+}

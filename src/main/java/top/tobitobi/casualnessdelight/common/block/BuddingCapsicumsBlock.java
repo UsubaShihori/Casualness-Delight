@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import top.tobitobi.casualnessdelight.common.registry.ModBlocks;
+import top.tobitobi.casualnessdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.block.BuddingBushBlock;
 
 import static vectorwing.farmersdelight.common.registry.ModBlocks.RICH_SOIL_FARMLAND;
@@ -26,6 +28,11 @@ public class BuddingCapsicumsBlock extends BuddingBushBlock implements Bonemeala
 
     protected boolean mayPlaceOn(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
         return pState.is(RICH_SOIL_FARMLAND.get()) || pState.is(Blocks.FARMLAND);
+    }
+
+    @Override
+    protected ItemLike getBaseSeedId() {
+        return ModItems.CAPSICUM_SEEDS.get();
     }
 
     public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
