@@ -108,7 +108,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 
 dependencies {
-    implementation "curse.maven:farmers-delight-398521:6917256"
+    implementation "curse.maven:farmers-delight-398521:8007613"
     // compile against the JEI API but do not include it at runtime
     compileOnly("mezz.jei:jei-1.21.1-neoforge-api:19.25.0.322")
     // at runtime, use the full JEI jar for NeoForge

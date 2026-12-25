@@ -51,7 +51,7 @@ public class DeepFryingPanBlockEntity extends SyncedBlockEntity implements Heata
     public static void cookingTick(Level level, BlockPos pos, BlockState state, DeepFryingPanBlockEntity deepFryingPan) {
         boolean isHeated = deepFryingPan.isHeated(level, pos);
         if ((Boolean)state.getValue(DeepFryingPanBlock.WATERLOGGED)) {
-            if (!ItemUtils.isInventoryEmpty(deepFryingPan.inventory)) {
+            if (ItemUtils.doesInventoryHaveItems(deepFryingPan.inventory)) {
                 ItemUtils.dropItems(level, pos, deepFryingPan.inventory);
                 deepFryingPan.inventoryChanged();
             }
@@ -121,7 +121,17 @@ public class DeepFryingPanBlockEntity extends SyncedBlockEntity implements Heata
 
 
     private Optional<RecipeHolder<DeepFryingRecipe>> getMatchingRecipe(ItemStack stack) {
-        return this.level == null ? Optional.empty() : this.quickCheck.getRecipeFor(new SingleRecipeInput(stack), this.level);
+        if (this.level == null) {
+            return Optional.empty();
+        }
+
+        Optional<RecipeHolder<DeepFryingRecipe>> result =
+                this.quickCheck.getRecipeFor(
+                        new SingleRecipeInput(stack),
+                        this.level
+                );
+
+        return result;
     }
 
     @Override

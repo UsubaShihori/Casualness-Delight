@@ -14,37 +14,37 @@ public class CuttingRecipes {
     private static void cuttingFoods(RecipeOutput output) {
         CuttingBoardRecipeBuilder.cuttingRecipe(
                         Ingredient.of(ModItems.RAW_GLUTEN.get()),
-                        Ingredient.of(CommonTags.TOOLS_KNIFE),
+                        Ingredient.of(CommonTags.Items.TOOLS_KNIFE),
                         ModItems.GLUTEN.get(),
                         1)
-                .build(output);
+                .save(output);
 
         CuttingBoardRecipeBuilder.cuttingRecipe(
                         Ingredient.of(Items.POTATO),
-                        Ingredient.of(CommonTags.TOOLS_KNIFE),
+                        Ingredient.of(CommonTags.Items.TOOLS_KNIFE),
                         ModItems.POTATO_SLICE.get(),
                         2)
-                .build(output);
+                .save(output);
 
         CuttingBoardRecipeBuilder.cuttingRecipe(
                         Ingredient.of(ModItems.QUICHE_LORRAINE.get()),
-                        Ingredient.of(CommonTags.TOOLS_KNIFE),
+                        Ingredient.of(CommonTags.Items.TOOLS_KNIFE),
                         ModItems.QUICHE_LORRAINE_SLICE.get(),
                         4)
-                .build(output);
+                .save(output);
 
         CuttingBoardRecipeBuilder.cuttingRecipe(
                         Ingredient.of(ModItems.STARGAZY_PIE.get()),
-                        Ingredient.of(CommonTags.TOOLS_KNIFE),
+                        Ingredient.of(CommonTags.Items.TOOLS_KNIFE),
                         ModItems.STARGAZY_PIE_SLICE.get(),
                         4)
-                .build(output);
+                .save(output);
 
         CuttingBoardRecipeBuilder.cuttingRecipe(
                         Ingredient.of(ModItems.CHEESE_WHEEL.get()),
-                        Ingredient.of(CommonTags.TOOLS_KNIFE),
+                        Ingredient.of(CommonTags.Items.TOOLS_KNIFE),
                         ModItems.CHEESE_WHEEL_SLICE.get(),
                         7)
-                .build(output);
+                .save(output);
     }
 }
